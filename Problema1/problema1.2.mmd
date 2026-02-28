@@ -1,27 +1,62 @@
 erDiagram
-    CUSTOMER ||--o{ ORDER : places
-    BARISTA ||--o{ ORDER : prepares
-    ORDER ||--|{ ORDER_ITEM : contains
-    PRODUCT ||--o{ ORDER_ITEM : "is a type of"
-    ORDER_ITEM ||--o{ ITEM_EXTRAS : includes
-    EXTRA ||--o{ ITEM_EXTRAS : "is added"
+    COFFEE_SHOPS ||--o{ BARISTAS : employs
+    COFFEE_SHOPS ||--o{ ORDERS : hosts
+    CUSTOMERS ||--o{ ORDERS : places
+    BARISTAS ||--o{ ORDERS : prepares
+    ORDERS ||--|{ ORDER_ITEMS : contains
+    BEVERAGES ||--o{ ORDER_ITEMS : "is selected as"
+    ORDER_ITEMS ||--o{ ITEM_EXTRAS : includes
+    EXTRAS ||--o{ ITEM_EXTRAS : "is added to"
 
-    CUSTOMER {
+    COFFEE_SHOPS {
         int id PK
         string name
-        string type
-        int points
+        string address
     }
-    PRODUCT {
+
+    CUSTOMERS {
         int id PK
         string name
-        string size
+        string membership_type "Regular/Gold"
+        int loyalty_points
+    }
+
+    BARISTAS {
+        int id PK
+        int shop_id FK
+        string name
+    }
+
+    ORDERS {
+        int id PK
+        int shop_id FK
+        int customer_id FK "nullable"
+        int barista_id FK
+        datetime order_timestamp
+        decimal total_amount
+    }
+
+    ORDER_ITEMS {
+        int id PK
+        int order_id FK
+        int beverage_id FK
+        string size "Small/Medium/Large"
+        int quantity
+    }
+
+    BEVERAGES {
+        int id PK
+        string type "Espresso/Latte/Cappuccino"
+        decimal base_price
+    }
+
+    EXTRAS {
+        int id PK
+        string name "Syrup/Cream/etc"
         decimal price
     }
-    ORDER {
-        int id PK
-        int customer_id FK
-        int barista_id FK
-        datetime date
-        decimal total
+
+    ITEM_EXTRAS {
+        int order_item_id PK, FK
+        int extra_id PK, FK
     }

@@ -1,29 +1,57 @@
 classDiagram
     class Beverage {
-        +String Name
-        +String Size
-        +Decimal BasePrice
-    }
-    class Extra {
-        +String Name
-        +String Price
-    }
-    class Order {
-        +DateTime Timestamp
-        +Decimal TotalPrice
-        +CalculateTotal()
-    }
-    class Customer {
-        +String Name
-        +String MembershipType
-        +Int LoyaltyPoints
-        +EarnPoints()
-    }
-    class Barista {
-        +String Name
+        +BeverageType type
+        +Size size
+        +double price
     }
 
-    Order "1" --> "*" Beverage : contains
-    Beverage "1" --> "*" Extra : has
-    Order "*" --> "1" Barista : prepared by
-    Order "*" --> "0..1" Customer : placed by
+    class BeverageType {
+        <<enumeration>>
+        ESPRESSO
+        LATTE
+        CAPPUCCINO
+    }
+
+    class Size {
+        <<enumeration>>
+        SMALL
+        MEDIUM
+        LARGE
+    }
+
+    class Extra {
+        +String name
+        +double price
+    }
+
+    class Customer {
+        +int id
+        +String name
+        +MembershipType type
+        +int loyaltyPoints
+        +addPoints(double amount)
+        +redeemPoints(int points)
+    }
+
+    class Order {
+        +int id
+        +DateTime timestamp
+        +double totalAmount
+        +calculateTotal()
+    }
+
+    class OrderItem {
+        +int quantity
+        +double subtotal
+    }
+
+    %% Conexiunile tale care sunt foarte bune
+    Customer "1" -- "*" Order : places
+    Barista "1" -- "*" Order : prepares
+    Order "1" *-- "1..*" OrderItem : contains
+    OrderItem "*" -- "1" Beverage : choice
+    OrderItem "*" -- "*" Extra : includes
+    
+    %% Legătura cu atributele
+    Beverage --> BeverageType
+    Beverage --> Size
