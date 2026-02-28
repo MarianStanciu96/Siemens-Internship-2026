@@ -1,8 +1,51 @@
 classDiagram
+    class CoffeeShop {
+        +int id
+        +String name
+        +String address
+    }
+
+    class Barista {
+        +int id
+        +String name
+    }
+
+    class Customer {
+        <<abstract>>
+        +int id
+        +String name
+        +int loyaltyPoints
+        +EarnPoints(decimal amount)* void
+        +RedeemPoints(int points) void
+    }
+
+    class RegularCustomer {
+        +EarnPoints(decimal amount) void
+    }
+
+    class GoldCustomer {
+        +EarnPoints(decimal amount) void
+    }
+
+    class Order {
+        +int id
+        +DateTime timestamp
+        +decimal totalAmount
+        +CalculateTotal() decimal
+    }
+
+    class OrderItem {
+        +int quantity
+        +CalculateSubtotal() decimal
+    }
+
     class Beverage {
-        +BeverageType type
-        +Size size
-        +double price
+        +decimal basePrice
+    }
+
+    class Extra {
+        +String name
+        +decimal price
     }
 
     class BeverageType {
@@ -19,39 +62,32 @@ classDiagram
         LARGE
     }
 
-    class Extra {
-        +String name
-        +double price
+    class MembershipType {
+        <<enumeration>>
+        REGULAR
+        GOLD
     }
 
-    class Customer {
-        +int id
-        +String name
-        +MembershipType type
-        +int loyaltyPoints
-        +addPoints(double amount)
-        +redeemPoints(int points)
-    }
-
-    class Order {
-        +int id
-        +DateTime timestamp
-        +double totalAmount
-        +calculateTotal()
-    }
-
-    class OrderItem {
-        +int quantity
-        +double subtotal
-    }
-
-    %% Conexiunile tale care sunt foarte bune
-    Customer "1" -- "*" Order : places
+    %% CONEXIUNILE CARE "LEAGĂ" TOATĂ DIAGRAMA
+    CoffeeShop "1" -- "*" Barista : employs
+    CoffeeShop "1" -- "*" Order : hosts
     Barista "1" -- "*" Order : prepares
-    Order "1" *-- "1..*" OrderItem : contains
-    OrderItem "*" -- "1" Beverage : choice
-    OrderItem "*" -- "*" Extra : includes
+    Customer "0..1" -- "*" Order : places
     
-    %% Legătura cu atributele
-    Beverage --> BeverageType
-    Beverage --> Size
+    %% Moștenirea (Inheritance)
+    Customer <|-- RegularCustomer
+    Customer <|-- GoldCustomer
+    
+    %% Legătura Customer cu tipul de membership
+    Customer ..> MembershipType : defined_by
+
+    Order "1" *-- "1..*" OrderItem : contains
+    
+    %% Legătura OrderItem cu Beverage și Size (Aici se vede mărimea aleasă)
+    OrderItem "1" o-- "1" Beverage : choice
+    OrderItem ..> Size : selected_size
+    
+    OrderItem "1" o-- "*" Extra : includes
+
+    %% Legătura Beverage cu tipul său
+    Beverage ..> BeverageType : is_type

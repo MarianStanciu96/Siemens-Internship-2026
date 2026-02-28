@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SieMarketApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5f6956e580667e9187e83440a415dc13d652f5ba")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+32d4cdf1bf7abec25f460dbc2f7b70f45fbd28b4")]
 [assembly: System.Reflection.AssemblyProductAttribute("SieMarketApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SieMarketApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
