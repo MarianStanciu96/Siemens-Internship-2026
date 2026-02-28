@@ -1,0 +1,14 @@
+C:\Users\Win11\Desktop\Internship_Problema2\SieMarketApp\bin\Debug\net10.0\SieMarketApp.exe
+C:\Users\Win11\Desktop\Internship_Problema2\SieMarketApp\bin\Debug\net10.0\SieMarketApp.deps.json
+C:\Users\Win11\Desktop\Internship_Problema2\SieMarketApp\bin\Debug\net10.0\SieMarketApp.runtimeconfig.json
+C:\Users\Win11\Desktop\Internship_Problema2\SieMarketApp\bin\Debug\net10.0\SieMarketApp.dll
+C:\Users\Win11\Desktop\Internship_Problema2\SieMarketApp\bin\Debug\net10.0\SieMarketApp.pdb
+C:\Users\Win11\Desktop\Internship_Problema2\SieMarketApp\obj\Debug\net10.0\SieMarketApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Win11\Desktop\Internship_Problema2\SieMarketApp\obj\Debug\net10.0\SieMarketApp.AssemblyInfoInputs.cache
+C:\Users\Win11\Desktop\Internship_Problema2\SieMarketApp\obj\Debug\net10.0\SieMarketApp.AssemblyInfo.cs
+C:\Users\Win11\Desktop\Internship_Problema2\SieMarketApp\obj\Debug\net10.0\SieMarketApp.csproj.CoreCompileInputs.cache
+C:\Users\Win11\Desktop\Internship_Problema2\SieMarketApp\obj\Debug\net10.0\SieMarketApp.dll
+C:\Users\Win11\Desktop\Internship_Problema2\SieMarketApp\obj\Debug\net10.0\refint\SieMarketApp.dll
+C:\Users\Win11\Desktop\Internship_Problema2\SieMarketApp\obj\Debug\net10.0\SieMarketApp.pdb
+C:\Users\Win11\Desktop\Internship_Problema2\SieMarketApp\obj\Debug\net10.0\SieMarketApp.genruntimeconfig.cache
+C:\Users\Win11\Desktop\Internship_Problema2\SieMarketApp\obj\Debug\net10.0\ref\SieMarketApp.dll

@@ -1,0 +1,29 @@
+classDiagram
+    class Beverage {
+        +String Name
+        +String Size
+        +Decimal BasePrice
+    }
+    class Extra {
+        +String Name
+        +String Price
+    }
+    class Order {
+        +DateTime Timestamp
+        +Decimal TotalPrice
+        +CalculateTotal()
+    }
+    class Customer {
+        +String Name
+        +String MembershipType
+        +Int LoyaltyPoints
+        +EarnPoints()
+    }
+    class Barista {
+        +String Name
+    }
+
+    Order "1" --> "*" Beverage : contains
+    Beverage "1" --> "*" Extra : has
+    Order "*" --> "1" Barista : prepared by
+    Order "*" --> "0..1" Customer : placed by

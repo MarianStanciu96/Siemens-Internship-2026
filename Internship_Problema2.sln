@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SieMarketApp", "SieMarketApp\SieMarketApp.csproj", "{D1CDF668-98B7-465D-50FF-FBFF5AC6128B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D1CDF668-98B7-465D-50FF-FBFF5AC6128B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D1CDF668-98B7-465D-50FF-FBFF5AC6128B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D1CDF668-98B7-465D-50FF-FBFF5AC6128B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D1CDF668-98B7-465D-50FF-FBFF5AC6128B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {06167462-EED2-46FB-8442-1749CBE45928}
+	EndGlobalSection
+EndGlobal

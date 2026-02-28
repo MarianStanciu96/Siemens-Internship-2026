@@ -1,0 +1,27 @@
+erDiagram
+    CUSTOMER ||--o{ ORDER : places
+    BARISTA ||--o{ ORDER : prepares
+    ORDER ||--|{ ORDER_ITEM : contains
+    PRODUCT ||--o{ ORDER_ITEM : "is a type of"
+    ORDER_ITEM ||--o{ ITEM_EXTRAS : includes
+    EXTRA ||--o{ ITEM_EXTRAS : "is added"
+
+    CUSTOMER {
+        int id PK
+        string name
+        string type
+        int points
+    }
+    PRODUCT {
+        int id PK
+        string name
+        string size
+        decimal price
+    }
+    ORDER {
+        int id PK
+        int customer_id FK
+        int barista_id FK
+        datetime date
+        decimal total
+    }
